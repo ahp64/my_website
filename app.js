@@ -79,12 +79,43 @@ const imageSets = {
         'pal/IMG_2459.webp',
     ],
 
+    // Blue Earth
     set9: [
         'blu/IMG_7875.webp',
         'blu/IMG_1373.webp',
-        // 'blu/Iowastan.jpg',
-    ]
+       // 'blu/Iowastan.jpg',
+    ],
     
+    // The Great Plains
+    set10: [
+        'grp/IMG_1399.webp',
+        'grp/IMG_1406.webp',
+        'grp/IMG_1407.webp',
+        'grp/IMG_1412.webp',
+        'grp/IMG_1414.webp',
+        'grp/badlands.mp4',
+        'grp/IMG_1429.webp',
+        'grp/rainbow.mp4',
+        'grp/IMG_1424.webp',
+        'grp/IMG_7929.webp',
+        'grp/IMG_1453.mp4',
+        'grp/IMG_1458.webp',
+        'grp/IMG_1463.webp',
+        'grp/IMG_1469.mp4',
+        'grp/IMG_1382.webp',
+        'grp/IMG_1491.webp'
+    ],
+
+    // Western Wyoming
+    set11: [
+        'wyo/IMG_1138.webp',
+        'wyo/IMG_1145.mp4',
+        'wyo/IMG_1177.webp',
+        'wyo/IMG_1181.mp4',
+        'wyo/IMG_1183.webp',
+        'wyo/IMG_1201.webp',
+        'wyo/IMG_1199.webp',
+    ]
     
 };
 const images = [
@@ -349,7 +380,29 @@ document.getElementById('blueearth').addEventListener('click', function() {
         .catch(error => console.error('Error loading text:', error));
 });
 
-if (window.innerWidth <= 800) {
+document.getElementById('greatplains').addEventListener('click', function() {
+    fetch('posts/greatplains.json')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('state-title').innerText = data.title;
+            document.getElementById('state-description').innerHTML = data.description;
+            loadCarouselImages(imageSets.set10);
+        })
+        .catch(error => console.error('Error loading text:', error));
+});
+
+document.getElementById('westernwyoming').addEventListener('click', function() {
+    fetch('posts/westernwyoming.json')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('state-title').innerText = data.title;
+            document.getElementById('state-description').innerHTML = data.description;
+            loadCarouselImages(imageSets.set11);
+        })
+        .catch(error => console.error('Error loading text:', error));
+});
+
+if (window.innerWidth<= 800) {
     document.querySelectorAll('circle.map-button')
       .forEach(c => c.setAttribute('r', '14'));
 }
